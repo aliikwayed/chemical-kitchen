@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة رفّ الطاهي — مطبخ التغيّرات الكيميائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<header class="top"><img src="../assets/dorq.svg" alt=""><div><b>لعبة رفّ الطاهي</b><small>ركن المبتدئين · مطبخ التغيّرات الكيميائية</small></div>
+  <div class="hud" aria-live="polite"><span>⭐ <b id="pts">0</b></span><span id="stagechip">المرحلة 1 من 4</span></div></header>
+<main class="wrap">
+  <ol class="map" id="map" aria-label="مراحل اللعبة">
+    <li data-s="0">🫙 رفّ الحالات</li><li data-s="1">👅 بطاقات الخواص</li><li data-s="2">✂️ شكل أم مادة؟</li><li data-s="3">🎨 تحدّي البطاقة</li>
+  </ol>
+
+  <section class="card say-card"><div class="say"><img src="../assets/dorq.svg" alt="الدورق الطاهي"><p class="bubble" id="say"></p></div></section>
+
+  <!-- Stage 1: sort by state -->
+  <section class="card stage" id="st0">
+    <h2>المرحلة 1: رتّب المكوّنات على رفّ الحالات</h2>
+    <p class="note">اضغط مكوّنًا، ثم اضغط البرطمان المناسب: صلب، أو سائل، أو غاز.</p>
+    <div class="tray" id="tray0"></div>
+    <div class="jars">
+      <button class="jar" data-k="solid"><span class="jl">🧱 صلب</span><span class="in"></span></button>
+      <button class="jar" data-k="liquid"><span class="jl">💧 سائل</span><span class="in"></span></button>
+      <button class="jar" data-k="gas"><span class="jl">💨 غاز</span><span class="in"></span></button>
+    </div>
+  </section>
+
+  <!-- Stage 2: properties -->
+  <section class="card stage" id="st1" hidden>
+    <h2>المرحلة 2: بطاقات الخواص</h2>
+    <p class="note">انظر إلى المكوّن، واختر الكلمة التي تصف خاصيته.</p>
+    <div class="big-item" id="pitem"></div>
+    <p class="qline" id="pq"></p>
+    <div class="chips" id="pch"></div>
+  </section>
+
+  <!-- Stage 3: physical changes -->
+  <section class="card stage" id="st2" hidden>
+    <h2>المرحلة 3: شكل جديد أم مادة جديدة؟</h2>
+    <p class="note">الطاهي غيّر مكوّنًا. ماذا تغيّر فيه؟ وهل بقيت المادة نفسها؟</p>
+    <div class="change"><div class="big-item" id="cbefore"></div><div class="arrow">⬅</div><div class="big-item" id="cafter"></div></div>
+    <p class="qline" id="cq"></p>
+    <div class="chips" id="cch"></div>
+  </section>
+
+  <!-- Stage 4: design challenge (Canva-like) -->
+  <section class="card stage" id="st3" hidden>
+    <h2>المرحلة 4: تحدّي البطاقة</h2>
+    <p class="note">تدرّب على أدوات التصميم قبل Canva. أنجز المهام الثلاث:</p>
+    <ul class="tasks"><li id="t1">⬜ أضف صورة إلى البطاقة</li><li id="t2">⬜ اكتب عنوانًا للبطاقة</li><li id="t3">⬜ كبّر حجم العنوان</li></ul>
+    <div class="designer">
+      <div class="tools">
+        <button class="btn ghost" id="addimg">🖼️ إضافة صورة</button>
+        <div class="pics" id="pics" hidden></div>
+        <label for="title" class="note">العنوان:</label>
+        <input id="title" maxlength="30" placeholder="اكتب هنا…" autocomplete="off">
+        <div class="row"><button class="btn ghost" id="fminus" aria-label="تصغير الخط">A−</button><button class="btn ghost" id="fplus" aria-label="تكبير الخط">A+</button></div>
+      </div>
+      <div class="canvas" id="canvas"><div id="ctitle">عنوان البطاقة</div><div id="cimg"></div></div>
+    </div>
+  </section>
+
+  <!-- Finish -->
+  <section class="card stage" id="st4" hidden>
+    <div class="badge" aria-hidden="true">🏅</div>
+    <h2>وسام الطاهي المبتدئ!</h2>
+    <p id="fsum"></p>
+    <p>الآن قيّم نفسك: 6 أسئلة، وتتقن المسار إذا أجبت عن 5 منها.</p>
+    <div class="row"><a class="btn" href="../check/?p=low">انتقل إلى تقييم المسار ◀</a><button class="btn ghost" id="replay">↺ العب من جديد</button></div>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

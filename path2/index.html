@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لغز المطبخ — مطبخ التغيّرات الكيميائية</title>
+</head>
+<body>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: a first-person 3D kitchen stage on top, the active station's investigator panel under it, report and transfer after the six stations. */
+:root{
+  --bg:#f1f6f3; --surface:#ffffff; --ink:#15302a; --muted:#566d65; --line:#cddbd4;
+  --accent:#1f7a63; --accent-ink:#ffffff; --warm:#d4651c; --ok:#1c7a3d; --bad:#b0321e;
+  --chip:#e5f0eb; --chip-on:#1f7a63; --note:#fff4e6;
+  --font-display:"Cairo","Segoe UI",Tahoma,sans-serif; --font-body:"Tajawal","Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1a17; --surface:#16282a; --ink:#e3efe9; --muted:#9ab1a8; --line:#2b4540;
+  --accent:#4fc3a1; --accent-ink:#06231b; --warm:#f29a5b; --ok:#72d696; --bad:#ff917e;
+  --chip:#1e352f; --chip-on:#4fc3a1; --note:#2a2418; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0e1a17; --surface:#16282a; --ink:#e3efe9; --muted:#9ab1a8; --line:#2b4540;
+  --accent:#4fc3a1; --accent-ink:#06231b; --warm:#f29a5b; --ok:#72d696; --bad:#ff917e;
+  --chip:#1e352f; --chip-on:#4fc3a1; --note:#2a2418; color-scheme:dark; }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.7;
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+h2{font-size:24px;font-weight:800}
+h3{font-size:19px;font-weight:600}
+.top{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:stretch;margin-top:8px}
+@media (max-width:760px){.top{grid-template-columns:1fr}}
+.lede{color:var(--muted);margin:8px 0 0;max-width:34em}
+.mail{background:var(--note);border:2px solid var(--warm);border-radius:14px;padding:16px 18px;min-width:0}
+.mail small{display:block;color:var(--warm);font-weight:700;margin-bottom:4px}
+.mail p{margin:0}
+.bar{display:flex;align-items:center;gap:12px;margin:20px 0 12px;flex-wrap:wrap}
+.track{flex:1;min-width:140px;height:12px;background:var(--chip);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .4s}
+.count{font-weight:700;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:6px 16px;min-height:42px;font-weight:700}
+button.alt{background:transparent;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,#stage:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+/* stage */
+.stagebox{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:#2b2118}
+#stage{display:block;width:100%;aspect-ratio:16/9;touch-action:none;cursor:grab;background:#3b2d22}
+@media (max-width:700px){#stage{aspect-ratio:4/5}}
+#stage:active{cursor:grabbing}
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:auto;display:flex;align-items:center;gap:6px;padding:2px 10px 2px 4px;min-height:34px;border-radius:99px;border:2px solid #fff;background:rgba(21,48,42,.82);color:#fff;font-size:15px;white-space:nowrap}
+.tag b{width:26px;height:26px;border-radius:50%;background:var(--warm);display:grid;place-items:center;font-family:var(--font-display)}
+.tag.done b{background:var(--ok)} .tag.cur{border-color:#ffd27a} .tag.lock{opacity:.6}
+.hudhint{position:absolute;inset-inline:10px;bottom:10px;display:flex;gap:8px;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.hudhint p{margin:0;background:rgba(21,48,42,.8);color:#fff;border-radius:10px;padding:4px 12px;font-size:14px;line-height:1.5;max-width:30em}
+.hudhint .row{pointer-events:auto}
+.hudhint button{min-height:40px;padding:4px 14px;background:rgba(255,255,255,.92);color:#15302a;border-color:#fff}
+.nogl{padding:28px;color:#fff;text-align:center}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.pill{background:var(--chip);color:var(--ink);border:2px solid var(--line);min-width:46px;min-height:42px;padding:2px 12px;font-weight:700;font-variant-numeric:tabular-nums}
+.pill.done{border-color:var(--ok);color:var(--ok)}
+.pill[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pill:disabled{opacity:.55}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px 18px 16px;margin-top:10px}
+.panel.done{border-color:var(--ok)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--chip);color:var(--ink);border:2px solid var(--line);font-weight:500;padding:4px 12px;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--chip-on);border-color:var(--chip-on);color:var(--accent-ink);font-weight:700}
+.q{font-weight:700;margin:8px 0 4px}
+.fb{min-height:1.7em;margin:6px 0 0;font-weight:500}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.hint{color:var(--muted);font-size:15px;margin:0}
+section.later{margin-top:34px}
+section.later[hidden]{display:none}
+.sel{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.sel label{display:flex;gap:10px;align-items:flex-start;background:var(--chip);border-radius:10px;padding:8px 12px}
+.sel input{margin-top:7px;width:18px;height:18px;accent-color:var(--accent)}
+textarea{width:100%;min-height:150px;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.foot{margin-top:40px;color:var(--muted);font-size:15px;border-top:2px solid var(--line);padding-top:14px}
+.pathnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}.pathnav a{font-weight:700;text-decoration:none;color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:10px 16px;min-height:44px}.pathnav a.go{background:var(--accent);color:var(--accent-ink)}
+@media (prefers-reduced-motion: reduce){ .fill{transition:none} }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>لغز المطبخ</h1>
+      <p class="lede">ادخل المطبخ الافتراضي ثلاثي الأبعاد وتجوّل بين ست محطات. لاحظ، ثم احكم: أي تغير في المادة ينتج مادة جديدة؟ الدرس 5-2: التغيرات الكيميائية، الصف الثالث.</p>
+    </div>
+    <div class="mail">
+      <small>بريد من طاهي المقصف</small>
+      <p>«في مطبخي أشياء كثيرة تتغير كل يوم. أريد أن أعرف أيها صار مادة جديدة لا ترجع كما كانت، وأيها بقيت المادة نفسها بشكل مختلف. ساعدني بدليلين على الأقل.»</p>
+    </div>
+  </div>
+
+  <div class="bar" role="status" aria-live="polite">
+    <span class="count" id="count">0 من 6 محطات</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <button class="alt" id="resetAll" type="button">إعادة المطبخ كله</button>
+  </div>
+
+  <div class="stagebox" id="stagebox">
+    <canvas id="stage" tabindex="0" aria-label="المطبخ الافتراضي ثلاثي الأبعاد. اسحب لتلتفت، واستخدم الأسهم للمشي."></canvas>
+    <div id="tags"></div>
+    <div class="hudhint">
+      <p>اسحب لتلتفت · الأسهم أو WASD للمشي · اضغط رقم المحطة لتقترب منها</p>
+      <div class="row"><button type="button" id="prev" aria-label="المحطة السابقة">السابقة</button><button type="button" id="next" aria-label="المحطة التالية">التالية</button></div>
+    </div>
+  </div>
+
+  <div class="pills" id="pills" role="group" aria-label="المحطات"></div>
+  <div id="panels"></div>
+
+  <section class="later" id="report" hidden>
+    <h2>تقريرك للطاهي</h2>
+    <div class="panel">
+      <p class="q" style="margin-top:0">اختر دليلين من محطاتك الكيميائية:</p>
+      <div class="sel" id="evid"></div>
+      <textarea id="reportText" aria-label="نص التقرير" placeholder="اختر دليلين ليظهر التقرير هنا"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button type="button" id="copy">انسخ التقرير</button>
+        <span class="hint" id="copied" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pathnav" aria-label="روابط المسار"><a class="go" href="../check/?p=mid">✔ انتقل إلى تقييم المسار</a><a href="../path1/">🫙 راجع الأساسيات: لعبة رفّ الطاهي</a><a href="../path3/">🧊 تحدٍّ إضافي: ثلاجة الطاهي</a><a href="../goal/">🎯 نشاط الهدف</a></nav>
+  <p class="foot">نشاط «لغز المطبخ»: المسار المتوسط في الكتاب التفاعلي «مطبخ التغيّرات الكيميائية» · العلوم، الصف الثالث، الدرس 5-2: التغيّرات الكيميائية. الرسوم مبسّطة، والغرض تدريب التلاميذ على التمييز بين التغيّر الكيميائي والفيزيائي بالأدلة.</p>
+</div>
+
+<script>
+'use strict';
+/* ---------- data ---------- */
+const SIGNS={light:'ضوء وحرارة',gas:'غاز',color:'تغير لون',none:'لا شيء'};
+const ST=[
+ {id:1,name:'الخل ومسحوق الخميرة',btn:'اخلط',type:'c',ok:['gas'],why:'ظهر غاز ونفخ البالون، فتكوّنت مادة جديدة. هذا تغير كيميائي.',ev:'عند خلط الخل بمسحوق الخميرة تكوّن غاز نفخ البالون',dur:5},
+ {id:2,name:'تقطيع قطعة الجبن',btn:'قطّع',type:'p',ok:['none'],why:'تغيّر شكل الجبن فقط، ولم تتكوّن مادة جديدة. هذا تغير فيزيائي.',dur:2.5},
+ {id:3,name:'التفاحة المقطوعة بعد ساعات',btn:'سرّع الزمن',type:'c',ok:['color'],why:'تغير لون التفاحة إلى البني دليل على تكوّن مادة جديدة. هذا تغير كيميائي.',ev:'تغير لون التفاحة المقطوعة إلى البني مع مرور الوقت',dur:5},
+ {id:4,name:'ذوبان السكر في الماء',btn:'أسقط السكر',type:'p',ok:['none'],why:'السكر انتشر في الماء وما زال طعمه حلواً، فلم تتكوّن مادة جديدة. هذا تغير فيزيائي.',dur:5},
+ {id:5,name:'احتراق قطعة الخشب',btn:'أشعل',type:'c',ok:['light','color'],why:'انبعث ضوء وحرارة وتحوّل الخشب إلى رماد، أي مواد جديدة. هذا تغير كيميائي.',ev:'انبعث ضوء وحرارة عند احتراق الخشب وتحوّل إلى رماد',dur:5},
+ {id:6,name:'ذوبان مكعب الثلج',btn:'سخّن',type:'p',ok:['none'],why:'تحوّل الثلج من صلب إلى سائل وبقي ماءً، فلم تتكوّن مادة جديدة. هذا تغير فيزيائي.',dur:5},
+ {id:7,name:'حليب في حر الصيف',btn:'سرّع الزمن واختبر',type:'c',tr:1,why:'اصفرّ الحليب وفاحت منه رائحة كريهة، أي أن مادة جديدة تكوّنت. هذا تغير كيميائي، وهو سبب أهمية حفظ الطعام في الثلاجة.',dur:5},
+ {id:8,name:'دراجة حديدية قديمة',btn:'سرّع الزمن واختبر',type:'c',tr:1,why:'تحوّل لون الحديد إلى البني المحمر، فتكوّن الصدأ وهو مادة جديدة. هذا تغير كيميائي.',dur:5}
+];
+const R={}; ST.forEach(s=>R[s.id]={ran:false,signs:new Set(),type:null,done:false,pick:null,t0:null});
+const $=(s,r=document)=>r.querySelector(s);
+
+/* ---------- tiny 3D engine ---------- */
+const cv=$('#stage'); let gl=cv.getContext('webgl',{antialias:true,alpha:false});
+const m4={
+  id:()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),
+  mul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o},
+  tr(x,y,z){const m=m4.id();m[12]=x;m[13]=y;m[14]=z;return m},
+  sc(x,y,z){const m=m4.id();m[0]=x;m[5]=y;m[10]=z;return m},
+  rx(a){const c=Math.cos(a),s=Math.sin(a),m=m4.id();m[5]=c;m[6]=s;m[9]=-s;m[10]=c;return m},
+  ry(a){const c=Math.cos(a),s=Math.sin(a),m=m4.id();m[0]=c;m[2]=-s;m[8]=s;m[10]=c;return m},
+  rz(a){const c=Math.cos(a),s=Math.sin(a),m=m4.id();m[0]=c;m[1]=s;m[4]=-s;m[5]=c;return m},
+  persp(f,a,n,fa){const t=1/Math.tan(f/2),m=new Float32Array(16);m[0]=t/a;m[5]=t;m[10]=(fa+n)/(n-fa);m[11]=-1;m[14]=2*fa*n/(n-fa);return m}
+};
+function mesh(pos,nor){return{pos:new Float32Array(pos),nor:new Float32Array(nor),n:pos.length/3,pb:null,nb:null}}
+function cubeMesh(){const f=[[[0,0,1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],[[0,0,-1],[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1]],[[1,0,0],[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]],[[-1,0,0],[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]],[[0,1,0],[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]],[[0,-1,0],[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]]];const p=[],n=[];f.forEach(q=>{const nn=q[0],v=q.slice(1);[0,1,2,0,2,3].forEach(i=>{p.push(v[i][0]/2,v[i][1]/2,v[i][2]/2);n.push(...nn)})});return mesh(p,n)}
+function sphereMesh(){const p=[],n=[],A=20,B=14;const P=(i,j)=>{const th=i/A*Math.PI*2,ph=j/B*Math.PI;return[Math.cos(th)*Math.sin(ph),Math.cos(ph),Math.sin(th)*Math.sin(ph)]};for(let i=0;i<A;i++)for(let j=0;j<B;j++){const a=P(i,j),b=P(i+1,j),c=P(i+1,j+1),d=P(i,j+1);[a,b,c,a,c,d].forEach(v=>{p.push(v[0]/2,v[1]/2,v[2]/2);n.push(...v)})}return mesh(p,n)}
+function cylMesh(cone){const p=[],n=[],A=24;for(let i=0;i<A;i++){const a0=i/A*Math.PI*2,a1=(i+1)/A*Math.PI*2;const x0=Math.cos(a0)/2,z0=Math.sin(a0)/2,x1=Math.cos(a1)/2,z1=Math.sin(a1)/2;const r0=cone?0:x0,q0=cone?0:z0,r1=cone?0:x1,q1=cone?0:z1;const nm0=[Math.cos(a0),cone?.5:0,Math.sin(a0)],nm1=[Math.cos(a1),cone?.5:0,Math.sin(a1)];
+ p.push(x0,-.5,z0,x1,-.5,z1,r1,.5,q1,x0,-.5,z0,r1,.5,q1,r0,.5,q0);n.push(...nm0,...nm1,...nm1,...nm0,...nm1,...nm0);
+ p.push(0,-.5,0,x1,-.5,z1,x0,-.5,z0);n.push(0,-1,0,0,-1,0,0,-1,0);
+ if(!cone){p.push(0,.5,0,x0,.5,z0,x1,.5,z1);n.push(0,1,0,0,1,0,0,1,0)}}return mesh(p,n)}
+const MESH={};
+let prog,loc={};
+function initGL(){
+  const vs='attribute vec3 aP;attribute vec3 aN;uniform mat4 uVP;uniform mat4 uM;uniform mat3 uNM;varying vec3 vN;void main(){gl_Position=uVP*uM*vec4(aP,1.0);vN=uNM*aN;}';
+  const fs='precision mediump float;varying vec3 vN;uniform vec3 uC;uniform float uA;uniform float uE;void main(){vec3 n=normalize(vN);float d=max(dot(n,normalize(vec3(.4,.9,.5))),0.0);float h=.5+.5*n.y;vec3 col=uC*(.34+.5*d+.2*h);col=mix(col,uC,uE);gl_FragColor=vec4(col,uA);}';
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
+  ['uVP','uM','uNM','uC','uA','uE'].forEach(k=>loc[k]=gl.getUniformLocation(prog,k));loc.aP=gl.getAttribLocation(prog,'aP');loc.aN=gl.getAttribLocation(prog,'aN');
+  MESH.cube=cubeMesh();MESH.sph=sphereMesh();MESH.cyl=cylMesh(false);MESH.cone=cylMesh(true);
+  for(const k in MESH){const m=MESH[k];m.pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.pb);gl.bufferData(gl.ARRAY_BUFFER,m.pos,gl.STATIC_DRAW);m.nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.nb);gl.bufferData(gl.ARRAY_BUFFER,m.nor,gl.STATIC_DRAW)}
+  gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+}
+const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+const mixc=(a,b,t)=>{t=Math.max(0,Math.min(1,t));return a.map((v,i)=>v+(b[i]-v)*t)};
+const WORLD=[]; // all objects
+function obj(kind,o){const b=Object.assign({k:kind,p:[0,0,0],s:[1,1,1],ry:0,rx:0,rz:0,c:[1,1,1],a:1,e:0,vis:true,base:[0,0,0]},o);if(typeof b.c==='string')b.c=hex(b.c);WORLD.push(b);return b}
+function draw(o,VP){
+  if(!o.vis)return;const m=MESH[o.k];
+  const R3=m4.mul(m4.ry(o.ry),m4.mul(m4.rx(o.rx),m4.rz(o.rz)));
+  const M=m4.mul(m4.tr(o.base[0]+o.p[0],o.base[1]+o.p[1],o.base[2]+o.p[2]),m4.mul(R3,m4.sc(o.s[0],o.s[1],o.s[2])));
+  const N=new Float32Array([R3[0]/o.s[0],R3[1]/o.s[0],R3[2]/o.s[0],R3[4]/o.s[1],R3[5]/o.s[1],R3[6]/o.s[1],R3[8]/o.s[2],R3[9]/o.s[2],R3[10]/o.s[2]]);
+  gl.uniformMatrix4fv(loc.uM,false,M);gl.uniformMatrix3fv(loc.uNM,false,N);gl.uniform3fv(loc.uC,o.c);gl.uniform1f(loc.uA,o.a);gl.uniform1f(loc.uE,o.e);
+  gl.bindBuffer(gl.ARRAY_BUFFER,m.pb);gl.enableVertexAttribArray(loc.aP);gl.vertexAttribPointer(loc.aP,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,m.nb);gl.enableVertexAttribArray(loc.aN);gl.vertexAttribPointer(loc.aN,3,gl.FLOAT,false,0,0);
+  gl.drawArrays(gl.TRIANGLES,0,m.n);
+}
+
+/* ---------- the kitchen ---------- */
+const RING=3.5, TOPY=0.9, ANG=i=>i*Math.PI/4;
+const SPOT=ST.map((s,i)=>({x:RING*Math.sin(ANG(i)),z:-RING*Math.cos(ANG(i)),a:ANG(i)}));
+function room(){
+  for(let i=0;i<14;i++)for(let j=0;j<14;j++)obj('cube',{p:[-6.5+i,-.05,-6.5+j],s:[1,.1,1],c:(i+j)%2?'#e9efe9':'#cfdcd2'});
+  const wall=(p,s)=>obj('cube',{p,s,c:'#dbe9e3'});
+  wall([0,1.6,-7],[14,3.2,.2]);wall([0,1.6,7],[14,3.2,.2]);wall([-7,1.6,0],[.2,3.2,14]);wall([7,1.6,0],[.2,3.2,14]);
+  obj('cube',{p:[0,3.25,0],s:[14,.1,14],c:'#f3f6f2'});
+  [[0,-1],[0,1],[-1,0],[1,0]].forEach(([dx,dz])=>{const wx=dx?dx*6.6:0,wz=dz?dz*6.6:0,sx=dx?.6:13,sz=dz?.6:13;
+    obj('cube',{p:[wx,.45,wz],s:[sx,.9,sz],c:'#a97c50'});obj('cube',{p:[wx,.93,wz],s:[sx+.04,.06,sz+.04],c:'#6c5a4c'});
+    obj('cube',{p:[dx?dx*6.88:0,2.05,dz?dz*6.88:0],s:[dx?.25:12,.5,dz?.25:12],c:'#c9a37a'})});
+  obj('cube',{p:[0,1.9,-6.88],s:[2.4,1.2,.08],c:'#9fd4ef',e:.6});obj('cube',{p:[0,1.9,-6.84],s:[2.6,.06,.06],c:'#fff'});obj('cube',{p:[0,2.5,-6.84],s:[2.6,.06,.06],c:'#fff'});
+  obj('sph',{p:[0,3.0,0],s:[.5,.3,.5],c:'#ffe9a8',e:.9});
+  SPOT.forEach((sp,i)=>{obj('cube',{p:[sp.x,TOPY/2,sp.z],s:[1.3,TOPY,1.3],c:'#b98a5e'});obj('cube',{p:[sp.x,TOPY+.02,sp.z],s:[1.4,.05,1.4],c:'#f4efe6'})});
+}
+const ANIM={};
+function station(i,fn){const sp=SPOT[i],base=[sp.x,TOPY+.045,sp.z];const mk=(k,o)=>obj(k,Object.assign({base},o));ANIM[i+1]=fn(mk)}
+function buildStations(){
+  station(0,mk=>{const body=mk('cyl',{p:[0,.18,0],s:[.44,.36,.44],c:'#bfe3fb',a:.35}),neck=mk('cyl',{p:[0,.47,0],s:[.14,.22,.14],c:'#bfe3fb',a:.35}),liq=mk('cyl',{p:[0,.08,0],s:[.41,.14,.41],c:'#f0e08a'}),tie=mk('cyl',{p:[0,.6,0],s:[.1,.05,.1],c:'#c9472d'}),bal=mk('sph',{p:[0,.7,0],s:[.2,.2,.2],c:'#f26b4e'});
+    const bub=[0,1,2,3,4].map(()=>mk('sph',{s:[.05,.05,.05],c:'#ffffff',a:.85,vis:false}));
+    return t=>{const on=t!=null;const g=on?Math.min(t/4,1):0;const r=.06+.14*g;bal.s=[r*2,r*2.2,r*2];bal.p=[0,.62+r*1.1,0];
+      bub.forEach((b,k)=>{b.vis=on;if(on){const u=((t*.55+k*.21)%1);b.p=[Math.sin(k*2.1)*.12,.1+u*.36,Math.cos(k*1.7)*.1]}})}});
+  station(1,mk=>{const l=mk('cube',{p:[-.125,.1,0],s:[.25,.2,.3],c:'#f2c94c'}),r=mk('cube',{p:[.125,.1,0],s:[.25,.2,.3],c:'#f2c94c'}),blade=mk('cube',{p:[0,.55,0],s:[.02,.28,.34],c:'#cfd6dc'}),h=mk('cube',{p:[0,.78,0],s:[.05,.16,.05],c:'#4a3427'});
+    return t=>{const on=t!=null;let ky=.6,gap=0;if(on){const a=Math.min(t/.8,1);ky=.6-.42*a;if(t>.8)gap=Math.min((t-.8)/1.2,1)*.14;if(t>1.8)ky=.18+Math.min((t-1.8)/.5,1)*.42}
+      l.p=[-.125-gap,.1,0];r.p=[.125+gap,.1,0];blade.p=[0,ky,0];h.p=[0,ky+.22,0]}});
+  station(2,mk=>{mk('cyl',{p:[0,.015,0],s:[.7,.03,.7],c:'#fbfbf7'});mk('sph',{p:[0,.075,0],s:[.46,.2,.46],c:'#d6453a'});const face=mk('cyl',{p:[0,.172,0],s:[.4,.02,.4],c:'#f4e7b8'});
+    const clk=mk('cyl',{p:[.5,.45,-.1],s:[.34,.03,.34],c:'#fdfdfd',rx:Math.PI/2}),hand=mk('cube',{p:[.5,.45,-.08],s:[.02,.12,.015],c:'#d6453a'});
+    return t=>{const on=t!=null;const u=on?Math.min(t/4,1):0;face.c=mixc(hex('#f4e7b8'),hex('#7b4a20'),u);const a=on?t*7:0;hand.p=[.5+Math.sin(a)*.06,.45+Math.cos(a)*.06,-.08];hand.rz=-a}});
+  station(3,mk=>{mk('cyl',{p:[0,.15,0],s:[.34,.3,.34],c:'#bfe3fb',a:.3});mk('cyl',{p:[0,.1,0],s:[.31,.2,.31],c:'#8ec9f0'});mk('cyl',{p:[.42,.015,0],s:[.3,.03,.3],c:'#fbfbf7'});
+    const cubes=[0,1,2].map(k=>mk('cube',{p:[.42+(k-1)*.07,.07,0],s:[.07,.07,.07],c:'#ffffff'}));
+    return t=>{const on=t!=null;cubes.forEach((c,k)=>{const x0=.42+(k-1)*.07;if(!on){c.p=[x0,.07,0];c.s=[.07,.07,.07];return}const d=k*.25;const u=Math.min(Math.max((t-d)/.8,0),1);const fall=Math.min(Math.max((t-d-.8)/.6,0),1);const sh=Math.min(Math.max((t-d-1.4)/2.4,0),1);
+      const x=x0+(0-x0)*u+(k-1)*.04*u;const y=.07+Math.sin(u*Math.PI)*.45*(1-fall)+(1-u)*0+ (u>=1?(.55-.55*fall)*0:0);
+      c.p=[x*(1-0)+0,u<1?y:(.5-.38*fall),0];const s=.07*(1-sh);c.s=[s,s,s];c.vis=s>.004}) }});
+  station(4,mk=>{[0,1,2,3,4,5].forEach(k=>mk('sph',{p:[Math.cos(k*1.047)*.3,.04,Math.sin(k*1.047)*.3],s:[.11,.08,.11],c:'#8a9096'}));
+    const logs=[mk('cyl',{p:[0,.07,.04],s:[.09,.5,.09],c:'#7b4a20',rz:Math.PI/2,ry:.3}),mk('cyl',{p:[0,.07,-.05],s:[.09,.5,.09],c:'#8a5628',rz:Math.PI/2,ry:-.5}),mk('cyl',{p:[0,.15,0],s:[.09,.46,.09],c:'#6e421b',rz:Math.PI/2,ry:1.4})];
+    const fl=[mk('cone',{p:[0,.38,0],s:[.3,.5,.3],c:'#ff7a1a',e:1,vis:false}),mk('cone',{p:[.08,.3,.04],s:[.2,.34,.2],c:'#ffd23f',e:1,vis:false}),mk('cone',{p:[-.09,.28,-.03],s:[.18,.3,.18],c:'#ffb02e',e:1,vis:false})];
+    const glow=mk('sph',{p:[0,.35,0],s:[.8,.8,.8],c:'#ffb347',a:.12,e:1,vis:false});
+    return t=>{const on=t!=null;const u=on?Math.min(t/4,1):0;logs.forEach((l,k)=>l.c=mixc(hex(['#7b4a20','#8a5628','#6e421b'][k]),hex('#1e1b19'),u));
+      fl.forEach((f,k)=>{f.vis=on;if(on){const w=1+.14*Math.sin(t*13+k*2);f.s=[[.3,.5,.3][k]*(2-w),[.5,.34,.3][k]*w*(t<.6?t/.6:1),[.3,.2,.18][k]*(2-w)]}});glow.vis=on;if(on)glow.a=.1+.06*Math.sin(t*9)}});
+  station(5,mk=>{const pud=mk('cyl',{p:[0,.006,0],s:[.7,.012,.7],c:'#9fd3f2'}),ice=mk('cube',{p:[0,.14,0],s:[.28,.28,.28],c:'#cdeeff',a:.7}),bulb=mk('sph',{p:[0,.8,0],s:[.18,.18,.18],c:'#ffb347',e:1}),shade=mk('cone',{p:[0,.92,0],s:[.34,.2,.34],c:'#d4651c'});
+    return t=>{const on=t!=null;const u=on?Math.min(t/4.5,1):0;const sy=1-.88*u;ice.s=[.28*(1-.2*u),.28*sy,.28*(1-.2*u)];ice.p=[0,.28*sy/2,0];pud.s=[.7*Math.max(u,.08),.012,.7*Math.max(u,.08)];bulb.e=on?1:.3;bulb.c=on?hex('#ffcf6b'):hex('#b79d6a')}});
+  station(6,mk=>{mk('cyl',{p:[0,.17,0],s:[.38,.34,.38],c:'#bfe3fb',a:.3});const milk=mk('cyl',{p:[0,.12,0],s:[.34,.24,.34],c:'#fdfdf8'});const sun=mk('sph',{p:[.55,.85,-.2],s:[.3,.3,.3],c:'#ffc83d',e:1});
+    const sm=[0,1,2].map(()=>mk('sph',{s:[.06,.06,.06],c:'#7ca33f',a:.7,vis:false}));
+    return t=>{const on=t!=null;const u=on?Math.min(t/4,1):0;milk.c=mixc(hex('#fdfdf8'),hex('#e6d995'),u);sm.forEach((b,k)=>{b.vis=on&&t>1.2;if(b.vis){const v=((t*.5+k*.33)%1);b.p=[(k-1)*.1+Math.sin(v*6)*.04,.3+v*.45,0]}});sun.c=on?hex('#ffb01f'):hex('#ffc83d')}});
+  station(7,mk=>{const parts=[];const wh=x=>{parts.push(mk('cyl',{p:[x,.22,0],s:[.44,.05,.44],c:'#8a9096',rx:Math.PI/2}));mk('cyl',{p:[x,.22,.01],s:[.34,.06,.34],c:'#f4efe6',rx:Math.PI/2})};wh(-.34);wh(.34);
+    parts.push(mk('cube',{p:[-.05,.36,0],s:[.62,.04,.04],c:'#8a9096',rz:.3}),mk('cube',{p:[.12,.38,0],s:[.5,.04,.04],c:'#8a9096',rz:-.8}),mk('cube',{p:[.2,.58,0],s:[.04,.2,.04],c:'#8a9096'}),mk('cube',{p:[.2,.69,0],s:[.2,.03,.03],c:'#8a9096'}),mk('cube',{p:[-.28,.47,0],s:[.2,.04,.05],c:'#8a9096'}));
+    return t=>{const on=t!=null;const u=on?Math.min(t/4,1):0;const col=mixc(hex('#8a9096'),hex('#a24c1d'),u);parts.forEach(p=>p.c=col)}});
+}
+/* ---------- camera ---------- */
+const cam={x:0,y:1.5,z:2.2,yaw:0,pitch:-.12,fov:1.05};
+let glide=null;
+function viewFor(i){const sp=SPOT[i],k=2.45/RING;return{x:sp.x*k,z:sp.z*k,yaw:-sp.a,pitch:-.26}}
+const angd=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
+function goTo(i,instant){const v=viewFor(i);if(instant){Object.assign(cam,v);return}glide={t0:performance.now(),a:{x:cam.x,z:cam.z,yaw:cam.yaw,pitch:cam.pitch},b:v,dur:900}}
+function stepGlide(now){if(!glide)return;let u=(now-glide.t0)/glide.dur;if(u>=1){Object.assign(cam,glide.b);glide=null;return}u=u*u*(3-2*u);const a=glide.a,b=glide.b;cam.x=a.x+(b.x-a.x)*u;cam.z=a.z+(b.z-a.z)*u;cam.yaw=a.yaw+angd(a.yaw,b.yaw)*u;cam.pitch=a.pitch+(b.pitch-a.pitch)*u}
+const keys={};
+addEventListener('keydown',e=>{if(document.activeElement===cv){keys[e.code]=true;if(e.code.startsWith('Arrow')||'KeyWASD'.includes(e.code))e.preventDefault()}});
+addEventListener('keyup',e=>{keys[e.code]=false});
+let drag=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,t:performance.now(),moved:0};cv.focus({preventScroll:true})});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;glide=null;cam.yaw+=dx*.005;cam.pitch=Math.max(-1.2,Math.min(.9,cam.pitch+dy*.004))});
+cv.addEventListener('pointerup',e=>{if(drag&&drag.moved<6&&performance.now()-drag.t<400)pick(e);drag=null});
+cv.addEventListener('pointercancel',()=>{drag=null});
+function walk(dt){let f=0,s=0;if(keys.ArrowUp||keys.KeyW)f+=1;if(keys.ArrowDown||keys.KeyS)f-=1;if(keys.ArrowRight||keys.KeyD)s+=1;if(keys.ArrowLeft||keys.KeyA)s-=1;if(!f&&!s)return;glide=null;
+  const sp=2.2*dt,fx=-Math.sin(cam.yaw),fz=-Math.cos(cam.yaw);cam.x+=(fx*f+(-fz)*s*-1*-1)*sp;cam.z+=(fz*f+(fx)*s*-1)*sp;
+  const r=Math.hypot(cam.x,cam.z),lim=5.2;if(r>lim){cam.x*=lim/r;cam.z*=lim/r}}
+function matrices(){const w=cv.width,h=cv.height;const P=m4.persp(cam.fov,w/h,.05,40);const V=m4.mul(m4.rx(-cam.pitch),m4.mul(m4.ry(-cam.yaw),m4.tr(-cam.x,-cam.y,-cam.z)));return m4.mul(P,V)}
+function project(VP,x,y,z){const c=[0,1,2,3].map(r=>VP[r]*x+VP[4+r]*y+VP[8+r]*z+VP[12+r]);if(c[3]<=.05)return null;return{x:(c[0]/c[3]*.5+.5)*cv.clientWidth,y:(1-(c[1]/c[3]*.5+.5))*cv.clientHeight}}
+function pick(e){const r=cv.getBoundingClientRect(),x=((e.clientX-r.left)/r.width)*2-1,y=1-((e.clientY-r.top)/r.height)*2;const asp=cv.width/cv.height,t=Math.tan(cam.fov/2);
+  let d=[x*asp*t,y*t,-1];const rx=m4.rx(cam.pitch),ry=m4.ry(cam.yaw);const app=(m,v)=>[m[0]*v[0]+m[4]*v[1]+m[8]*v[2],m[1]*v[0]+m[5]*v[1]+m[9]*v[2],m[2]*v[0]+m[6]*v[1]+m[10]*v[2]];d=app(ry,app(rx,d));const L=Math.hypot(...d);d=d.map(v=>v/L);
+  let best=-1,bt=1e9;SPOT.forEach((sp,i)=>{const c=[sp.x-cam.x,TOPY+.35-cam.y,sp.z-cam.z];const tt=c[0]*d[0]+c[1]*d[1]+c[2]*d[2];if(tt<0)return;const q=[c[0]-d[0]*tt,c[1]-d[1]*tt,c[2]-d[2]*tt];if(Math.hypot(...q)<.7&&tt<bt){bt=tt;best=i}});if(best>=0)select(best+1,true)}
+/* ---------- render loop ---------- */
+let last=performance.now(),glOK=false;
+function frame(now){requestAnimationFrame(frame);if(!glOK)return;const dt=Math.min((now-last)/1000,.1);last=now;
+  const dpr=Math.min(devicePixelRatio||1,2),W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  stepGlide(now);walk(dt);
+  ST.forEach((s,i)=>{const r=R[s.id];const t=r.t0==null?null:(now-r.t0)/1000;if(ANIM[s.id])ANIM[s.id](t!=null&&t<60?t:(t==null?null:60))});
+  gl.viewport(0,0,W,H);gl.clearColor(.86,.92,.89,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const VP=matrices();gl.uniformMatrix4fv(loc.uVP,false,VP);
+  gl.depthMask(true);WORLD.forEach(o=>{if(o.a>=1)draw(o,VP)});
+  gl.depthMask(false);WORLD.filter(o=>o.a<1&&o.vis).sort((a,b)=>{const da=Math.hypot(a.base[0]+a.p[0]-cam.x,a.base[2]+a.p[2]-cam.z),db=Math.hypot(b.base[0]+b.p[0]-cam.x,b.base[2]+b.p[2]-cam.z);return db-da}).forEach(o=>draw(o,VP));
+  gl.depthMask(true);
+  tagEls.forEach((el,i)=>{const sp=SPOT[i];const p=project(VP,sp.x,TOPY+.95,sp.z);if(p&&p.x>-40&&p.x<cv.clientWidth+40&&p.y>0&&p.y<cv.clientHeight+60){el.style.display='';el.style.transform='translate('+p.x+'px,'+p.y+'px) translate(-50%,-100%)'}else el.style.display='none'});
+}
+/* ---------- UI ---------- */
+const tagEls=[],pills=$('#pills'),panels=$('#panels'),tags=$('#tags');
+let cur=1;
+function unlocked(s){return !s.tr||ST.filter(x=>!x.tr).every(x=>R[x.id].done)}
+function mkPanel(s){
+  const el=document.createElement('div');el.className='panel';el.id='p'+s.id;el.hidden=true;
+  const chips=Object.entries(SIGNS).map(([k,v])=>'<button type="button" class="chip" data-sign="'+k+'" aria-pressed="false">'+v+'</button>').join('');
+  if(!s.tr)el.innerHTML='<h3>المحطة '+s.id+': '+s.name+'</h3><div class="row" style="margin-top:8px"><button type="button" data-act="run">'+s.btn+'</button><button type="button" class="alt" data-act="again" hidden>أعد المشاهدة</button></div>'
+   +'<div data-check hidden><p class="q">ماذا رأيت؟ اختر العلامات:</p><div class="row">'+chips+'</div><p class="q">نوع التغير:</p><div class="row"><button type="button" class="chip" data-type="c" aria-pressed="false">كيميائي</button><button type="button" class="chip" data-type="p" aria-pressed="false">فيزيائي</button></div><div class="row" style="margin-top:10px"><button type="button" data-act="check">تحقق</button></div></div><p class="fb" data-fb aria-live="polite"></p>';
+  else el.innerHTML='<h3>محطة النقل '+(s.id-6)+': '+s.name+'</h3><p class="hint" data-lock>أكمل المحطات الست أولاً لتفتح هذه المحطة.</p><div data-tr hidden><p class="q">توقّعي:</p><div class="row"><button type="button" class="chip" data-p="c" aria-pressed="false">كيميائي</button><button type="button" class="chip" data-p="p" aria-pressed="false">فيزيائي</button></div><div class="row" style="margin-top:10px"><button type="button" data-act="test" disabled>'+s.btn+'</button></div></div><p class="fb" data-fb aria-live="polite"></p>';
+  panels.appendChild(el);return el;
+}
+function buildUI(){
+  ST.forEach((s,i)=>{mkPanel(s);
+    const p=document.createElement('button');p.type='button';p.className='pill';p.dataset.id=s.id;p.textContent=s.id;p.setAttribute('aria-label','المحطة '+s.id+': '+s.name);pills.appendChild(p);
+    const t=document.createElement('button');t.type='button';t.className='tag';t.dataset.id=s.id;t.innerHTML='<b>'+s.id+'</b>'+s.name;t.style.display='none';tags.appendChild(t);tagEls.push(t)});
+  select(1,false,true);
+}
+function refreshUI(){
+  ST.forEach(s=>{const r=R[s.id];const pl=$('.pill[data-id="'+s.id+'"]');pl.classList.toggle('done',r.done);pl.setAttribute('aria-current',String(cur===s.id));
+    const tg=tagEls[s.id-1];tg.classList.toggle('done',r.done);tg.classList.toggle('cur',cur===s.id);tg.classList.toggle('lock',!unlocked(s));
+    const p=$('#p'+s.id);p.hidden=cur!==s.id;p.classList.toggle('done',r.done);
+    if(s.tr){const u=unlocked(s);$('[data-lock]',p).hidden=u;$('[data-tr]',p).hidden=!u}});
+  const n=ST.filter(s=>!s.tr&&R[s.id].done).length;$('#count').textContent=n+' من 6 محطات';$('#fill').style.width=(n/6*100)+'%';
+}
+function select(id,fromWorld,silent){cur=id;refreshUI();if(!silent||true)goTo(id-1,!!silent&&!glOK);}
+pills.addEventListener('click',e=>{const b=e.target.closest('.pill');if(b)select(+b.dataset.id)});
+tags.addEventListener('click',e=>{const b=e.target.closest('.tag');if(b)select(+b.dataset.id)});
+$('#next').addEventListener('click',()=>select(cur%8+1));$('#prev').addEventListener('click',()=>select((cur+6)%8+1));
+function press(g,b){g.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
+panels.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const p=b.closest('.panel');const id=+p.id.slice(1);const s=ST[id-1],r=R[id],fb=$('[data-fb]',p);
+  if(b.dataset.act==='run'||b.dataset.act==='again'){r.t0=performance.now();b.disabled=true;fb.className='fb';fb.textContent=r.done?fb.textContent:'شاهد ما يحدث على الطاولة...';
+    setTimeout(()=>{r.ran=true;b.disabled=false;$('[data-check]',p).hidden=false;$('[data-act=again]',p).hidden=false;if(!r.done)fb.textContent='الآن سجّل ما رأيته.'},s.dur*1000);return}
+  if(b.dataset.sign){if(r.done)return;const k=b.dataset.sign;if(k==='none'){r.signs.clear();r.signs.add('none')}else{r.signs.delete('none');r.signs.has(k)?r.signs.delete(k):r.signs.add(k)}
+    p.querySelectorAll('[data-sign]').forEach(x=>x.setAttribute('aria-pressed',String(r.signs.has(x.dataset.sign))));return}
+  if(b.dataset.type){if(r.done)return;r.type=b.dataset.type;press(p.querySelectorAll('[data-type]'),b);return}
+  if(b.dataset.p){r.pick=b.dataset.p;press(p.querySelectorAll('[data-p]'),b);$('[data-act=test]',p).disabled=false;return}
+  if(b.dataset.act==='test'){r.t0=performance.now();b.disabled=true;fb.className='fb';fb.textContent='شاهد ما يحدث على الطاولة...';
+    setTimeout(()=>{const ok=r.pick===s.type;fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'توقعك صحيح. ':'توقعك يحتاج مراجعة. ')+s.why;b.disabled=false;b.textContent='أعد الاختبار'},s.dur*1000);return}
+  if(b.dataset.act==='check'){
+    if(r.done)return;if(!r.signs.size||!r.type){fb.className='fb no';fb.textContent='اختر علامة واحدة على الأقل، ثم نوع التغير.';return}
+    const signsOk=s.type==='p'?(r.signs.size===1&&r.signs.has('none')):([...r.signs].every(k=>k!=='none')&&[...r.signs].some(k=>s.ok.includes(k)));const typeOk=r.type===s.type;
+    if(signsOk&&typeOk){r.done=true;fb.className='fb ok';fb.textContent='أحسنت. '+s.why;p.querySelectorAll('[data-sign],[data-type],[data-act=check]').forEach(x=>x.disabled=true);afterDone(id)}
+    else{fb.className='fb no';fb.textContent=typeOk?'حكمك على النوع صحيح، لكن راجع العلامات التي ظهرت. أعد المشاهدة إن لزم.':'فكّر مرة أخرى: هل تكوّنت مادة جديدة تختلف في خواصها؟ العلامات الدالة: ضوء وحرارة، أو غاز، أو تغير لون.'}
+  }
+});
+function afterDone(id){refreshUI();if(ST.filter(s=>!s.tr).every(s=>R[s.id].done)){buildReport();$('#report').hidden=false;$('#report').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});refreshUI()}}
+function buildReport(){const box=$('#evid');box.innerHTML='';ST.filter(s=>s.type==='c'&&!s.tr).forEach(s=>{const sign=[...R[s.id].signs].map(k=>SIGNS[k]).join(' و ');const l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+s.id+'"><span><b>'+s.name+'</b>: ظهرت علامة ('+sign+')</span>';box.appendChild(l)})}
+$('#evid').addEventListener('change',()=>{const ch=[...document.querySelectorAll('#evid input')];let on=ch.filter(x=>x.checked);if(on.length>2){on[0].checked=false;on=on.slice(1)}
+  $('#reportText').value=on.length===2?'إلى الطاهي،\nالتغير يكون كيميائياً حين تتكوّن مادة جديدة تختلف في خواصها عن المواد التي بدأنا بها.\nدليلي الأول: '+ST[on[0].value-1].ev+'.\nدليلي الثاني: '+ST[on[1].value-1].ev+'.\nأما التغير الذي يغيّر الشكل فقط، كتقطيع الجبن وذوبان السكر والثلج، فلا تتكوّن فيه مادة جديدة.':''});
+$('#copy').addEventListener('click',()=>{const t=$('#reportText');if(!t.value){$('#copied').textContent='اختر دليلين أولاً.';return}const done=()=>{$('#copied').textContent='تم النسخ.'};(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(done).catch(()=>{t.select();$('#copied').textContent='حدّد النص وانسخه يدوياً.'})});
+$('#resetAll').addEventListener('click',()=>{ST.forEach(s=>{R[s.id]={ran:false,signs:new Set(),type:null,done:false,pick:null,t0:null}});panels.innerHTML='';pills.innerHTML='';tags.innerHTML='';tagEls.length=0;$('#report').hidden=true;$('#reportText').value='';$('#copied').textContent='';buildUI();goTo(0,false)});
+/* ---------- boot ---------- */
+try{if(!gl)throw 0;initGL();room();buildStations();glOK=true;requestAnimationFrame(frame)}catch(err){$('#stagebox').insertAdjacentHTML('afterbegin','<p class="nogl">جهازك لا يعرض المشاهد ثلاثية الأبعاد. ما زالت المحطات تعمل من الأزرار أدناه.</p>');cv.style.display='none'}
+buildUI();if(glOK)goTo(0,true);
+window.__dbg={cam,R,select};
+</script>
+
+</body>
+</html>

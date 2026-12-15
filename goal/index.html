@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشاط الهدف: بطاقة وصفة التغيّرات — مطبخ التغيّرات الكيميائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.goal{background:var(--teal-d);color:#fff;border-radius:18px;padding:14px 18px;font-weight:700;line-height:1.9}
+ol.steps li{margin:8px 0}
+.recipe{border:4px dashed var(--saffron);border-radius:18px;padding:12px 16px;background:#FFF3DD}
+.recipe table td{background:#fff}
+.crit{display:flex;gap:12px;align-items:flex-start;background:#fff;border:3px solid var(--teal);border-radius:14px;padding:10px 12px;margin:8px 0;cursor:pointer;font-weight:500}
+.crit input{width:26px;height:26px;accent-color:var(--teal-d);flex:none;margin-top:3px}
+.crit.on{border-color:var(--ok);background:var(--ok-bg)}
+.meter{height:22px;border:3px solid var(--teal-d);border-radius:999px;overflow:hidden;background:#fff}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--ok));}
+.res{font-size:1.15rem;font-weight:800;margin:10px 0}
+.msg{border-radius:14px;padding:10px 14px;font-weight:700}
+.msg.ok{background:var(--ok-bg);color:var(--ok);border:3px solid var(--ok)}
+.msg.no{background:#FFF3DD;color:#8a5200;border:3px solid var(--saffron)}
+</style>
+</head>
+<body>
+<header class="top"><img src="../assets/dorq.svg" alt=""><div><b>نشاط الهدف: رفّ الطاهي السحري</b><small>واقع معزز + Canva · مطبخ التغيّرات الكيميائية</small></div></header>
+<main class="wrap">
+  <section class="card">
+    <div class="say"><img src="../assets/dorq.svg" alt="الدورق الطاهي"><p class="bubble">وصلت إلى المهمة الكبيرة! سأفتح لك رفّي السحري بالواقع المعزز. اكتشف ما عليه من أدوات، ثم صمّم بطاقة وصفة رقمية تجمع فيها ثلاثة تغيّرات كيميائية من المطبخ.</p></div>
+    <p class="goal">🎯 الهدف: أن يصمّم التلميذ بطاقة وصفة رقمية باستخدام برنامج Canva، تتضمن ثلاثة تغيّرات كيميائية من المطبخ ودليل حدوث كلٍّ منها، بعد استكشاف مشهد الواقع المعزز، بدرجة إتقان 5 من 6 معايير في سلّم التقدير، خلال 15 دقيقة.</p>
+  </section>
+
+  <section class="card">
+    <h2>خطوات النشاط</h2>
+    <ol class="steps">
+      <li><b>استكشف:</b> افتح مشهد الواقع المعزز «رفّ الطاهي السحري»، ولُفّ حولك لترى أدوات الرف.</li>
+      <li><b>لاحظ:</b> اضغط كل أداة، واقرأ: هل حدث تغيّر كيميائي؟ وما الدليل؟</li>
+      <li><b>اختر:</b> سجّل في دفترك ثلاثة تغيّرات كيميائية ودليل كل منها، واستبعد التغيّرات الفيزيائية.</li>
+      <li><b>تحقّق:</b> أجب عن التقييم القصير للتأكد من اختياراتك.</li>
+      <li><b>صمّم:</b> افتح قالب بطاقة الوصفة على Canva، وأضف العنوان واسمك والتغيّرات الثلاثة ودلائلها وصورها.</li>
+      <li><b>قيّم:</b> استخدم سلّم التقدير أسفل الصفحة، وأرسل بطاقتك إلى معلمك.</li>
+    </ol>
+    <div class="row">
+      <a class="btn" id="arlink" href="https://mywebar.com/p/Project_2_k4ahuk9nsy" target="_blank" rel="noopener">🥽 افتح المشهد (MyWebAR) ◀</a>
+      <a class="btn ghost" href="../check/?p=goal">✔ التقييم القصير</a>
+      <a class="btn ghost" id="canva" href="#" target="_blank" rel="noopener">🎨 قالب Canva</a>
+    </div>
+    <p class="note" id="canvanote"></p>
+  </section>
+
+  <section class="card recipe">
+    <h2>شكل البطاقة المطلوبة</h2>
+    <p><b>عنوان الوصفة:</b> …… &nbsp; <b>الطاهي الصغير:</b> ……</p>
+    <table><thead><tr><th>#</th><th>التغيّر الكيميائي</th><th>الدليل</th><th>الصورة</th></tr></thead>
+      <tbody><tr><td>1</td><td>مثال: احتراق الحطب في الشواية</td><td>ضوء وحرارة</td><td>🔥</td></tr><tr><td>2</td><td>……</td><td>……</td><td>……</td></tr><tr><td>3</td><td>……</td><td>……</td><td>……</td></tr></tbody></table>
+  </section>
+
+  <section class="card" id="rubric">
+    <h2>سلّم التقدير: قيّم بطاقتك</h2>
+    <p class="note">ضع علامة ✔ على كل معيار حقّقته في بطاقتك. تتقن الهدف إذا حقّقت 5 معايير من 6.</p>
+    <div id="crits"></div>
+    <div class="meter" aria-hidden="true"><span id="bar"></span></div>
+    <p class="res" id="res" aria-live="polite"></p>
+    <div class="msg" id="msg" hidden></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="clear" type="button">↺ امسح العلامات</button></div>
+  </section>
+</main>
+<script src="goal.js"></script>
+</body>
+</html>

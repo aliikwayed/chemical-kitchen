@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار المكوّنات — مطبخ التغيّرات الكيميائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><img src="../assets/dorq.svg" alt=""><div><b>اختبار المكوّنات</b><small>مطبخ التغيّرات الكيميائية · العلوم · الصف الثالث</small></div></header>
+<main class="wrap">
+
+  <!-- intro -->
+  <section id="intro" class="card">
+    <div class="say"><img src="../assets/dorq.svg" alt="الدورق الطاهي يرحّب بك">
+      <p class="bubble">أهلًا يا طاهينا الصغير! قبل أن ندخل المطبخ، أريد أن أعرف أيّ المكوّنات عندك. أجب عن 20 سؤالًا، وسأختار لك الطريق المناسب.</p></div>
+    <h2>كيف أجيب؟</h2>
+    <ol>
+      <li>اقرأ السؤال جيّدًا.</li>
+      <li>اضغط الإجابة التي تراها صحيحة.</li>
+      <li>اضغط «التالي». تستطيع الرجوع وتغيير إجابتك.</li>
+      <li>في النهاية تظهر درجتك من 100، وطريقك في المطبخ.</li>
+    </ol>
+    <button class="btn" id="start">ابدأ الاختبار ◀</button>
+  </section>
+
+  <!-- question -->
+  <section id="qbox" class="card" hidden>
+    <div class="row"><span id="qcount" class="tag">السؤال 1 من 20</span><span id="qlevel" class="tag easy">سهل</span></div>
+    <div class="progress" aria-hidden="true" style="margin:12px 0"><span id="bar" style="width:0%"></span></div>
+    <h2 id="qstem"></h2>
+    <div class="opts" id="opts" role="group" aria-labelledby="qstem"></div>
+    <div class="row">
+      <button class="btn ghost" id="prev">▶ السابق</button>
+      <button class="btn" id="next" disabled>التالي ◀</button>
+    </div>
+  </section>
+
+  <!-- result -->
+  <section id="result" hidden>
+    <div class="card">
+      <div class="say"><img src="../assets/dorq.svg" alt="الدورق الطاهي"><p class="bubble" id="rsay"></p></div>
+      <div class="row" style="margin-top:12px"><div><div class="note">درجتك</div><div class="score"><span id="rscore">0</span><small style="font-size:1.2rem">/100</small></div></div>
+        <div id="rright" class="note"></div></div>
+    </div>
+    <div class="card path" id="rpath">
+      <h2 id="rpname"></h2>
+      <p id="rpdesc"></p>
+      <a class="btn" id="rpgo" href="#">اذهب إلى طريقك ◀</a>
+      <p class="note">أو افتح صفحة طريقك في الكتاب الإلكتروني.</p>
+    </div>
+    <div class="card">
+      <h2>الأسئلة التي أحتاج أن أراجعها</h2>
+      <p id="rnone" hidden>أحسنت! لم تخطئ في أيّ سؤال. 🌟</p>
+      <table id="rtable"><thead><tr><th>المهارة</th><th>أرقام الأسئلة التي أخطأت فيها</th></tr></thead><tbody></tbody></table>
+      <div class="row"><button class="btn ghost" id="again">↺ أعد الاختبار</button></div>
+    </div>
+  </section>
+</main>
+<script src="quiz-data.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

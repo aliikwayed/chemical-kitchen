@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقييم المسار — مطبخ التغيّرات الكيميائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.fb{border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:500;border:3px solid}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.fb.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)} .opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)} .opt.wrong .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;color:var(--ink);opacity:1}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.ba .box{border:3px solid var(--teal-d);border-radius:14px;padding:10px;background:#fff}
+.ba .big{font-size:2.2rem;font-weight:800;color:var(--teal-d)}
+.stars{font-size:2rem;letter-spacing:4px}
+</style>
+</head>
+<body>
+<header class="top"><img src="../assets/dorq.svg" alt=""><div><b id="ttl">تقييم المسار</b><small>مطبخ التغيّرات الكيميائية · العلوم · الصف الثالث</small></div></header>
+<main class="wrap">
+  <section id="intro" class="card">
+    <div class="say"><img src="../assets/dorq.svg" alt="الدورق الطاهي"><p class="bubble" id="isay"></p></div>
+    <p id="irule"></p>
+    <button class="btn" id="start">ابدأ التقييم ◀</button>
+  </section>
+
+  <section id="qbox" class="card" hidden>
+    <div class="row"><span id="qcount" class="tag"></span><span class="tag" id="qpts"></span></div>
+    <div class="progress" aria-hidden="true" style="margin:12px 0"><span id="bar"></span></div>
+    <h2 id="qstem"></h2>
+    <div class="opts" id="opts" role="group" aria-labelledby="qstem"></div>
+    <div id="fb" class="fb" role="status" hidden></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="next" hidden>التالي ◀</button></div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card">
+      <div class="say"><img src="../assets/dorq.svg" alt="الدورق الطاهي"><p class="bubble" id="rsay"></p></div>
+      <p class="stars" id="rstars" aria-label=""></p>
+      <h2 id="rhead"></h2>
+      <p id="rrule" class="note"></p>
+    </div>
+    <div class="card" id="redo" hidden>
+      <h2>أعِد هذه الأجزاء من النشاط</h2>
+      <table><thead><tr><th>المهارة</th><th>الجزء الذي أعيده</th></tr></thead><tbody id="redobody"></tbody></table>
+      <div class="row"><a class="btn" id="goact" href="#">ارجع إلى النشاط ◀</a><button class="btn ghost" id="again">↺ أعد التقييم</button></div>
+    </div>
+    <div class="card" id="next2" hidden>
+      <h2>أتقنت هذا المسار! 🎉</h2>
+      <p id="nexttxt"></p>
+      <a class="btn" id="gonext" href="../goal/">انتقل إلى نشاط الهدف ◀</a>
+    </div>
+    <div class="card" id="bacard">
+      <h2>بطاقة قبل وبعد</h2>
+      <div class="ba">
+        <div class="box"><div class="note">قبل: الاختبار التشخيصي</div><div class="big" id="bbefore">—</div></div>
+        <div style="font-size:2rem">⬅</div>
+        <div class="box"><div class="note">بعد: هذا التقييم</div><div class="big" id="bafter">—</div></div>
+      </div>
+      <p id="fixed"></p>
+    </div>
+  </section>
+</main>
+<script src="check-data.js"></script>
+<script src="check.js"></script>
+</body>
+</html>
