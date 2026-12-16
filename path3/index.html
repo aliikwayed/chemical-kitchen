@@ -3,37 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ثلاجة الطاهي — الواقع المعزز</title>
+<title>ثلاجة الطاهي — واقع معزز عبر الويب (WebAR)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
-.hero{display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:center}
-.hero>a img{width:100%;display:block;border:4px solid var(--teal-d);border-radius:18px}
+.badge{display:inline-block;background:var(--saffron);color:#3a2400;font-weight:800;border-radius:999px;padding:2px 14px;font-size:.85rem}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.how figure{margin:0;text-align:center}
+.how figure img{width:100%;display:block;border:4px solid var(--teal-d);border-radius:18px;background:#fff}
+.how figcaption{font-weight:700;margin-top:6px}
+.qrbox img{max-width:230px;margin:0 auto}
+.bigbtn{font-size:1.25rem;min-height:64px;width:100%}
 ol.steps li{margin:6px 0;font-weight:500}
 .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
 .cards4 div{background:#fff;border:3px solid var(--teal);border-radius:14px;padding:8px;font-weight:700}
 .cards4 img{width:64px;height:64px;display:block;margin:0 auto 4px}
-@media (max-width:620px){.hero{grid-template-columns:1fr}.cards4{grid-template-columns:repeat(2,1fr)}}
+.alt{margin-top:14px;font-size:.9rem}
+.alt a{color:var(--teal-d);font-weight:700}
+.only-desk,.only-phone{display:none}
+body.desk .only-desk,body.phone .only-phone{display:block}
+@media (max-width:620px){.how{grid-template-columns:1fr}.cards4{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<header class="top"><img src="../assets/dorq.svg" alt=""><div><b>ثلاجة الطاهي</b><small>ركن المتقدّمين · واقع معزز · مطبخ التغيّرات الكيميائية</small></div></header>
+<header class="top"><img src="../assets/dorq.svg" alt=""><div><b>ثلاجة الطاهي</b><small>ركن المتقدّمين · واقع معزز عبر الويب (WebAR) · مطبخ التغيّرات الكيميائية</small></div></header>
 <main class="wrap">
-  <section class="card hero">
-    <div>
-      <div class="say"><img src="../assets/dorq.svg" alt="الدورق الطاهي"><p class="bubble">يا شيف! على باب ثلاجتي أربع أوراق، وكل ورقة تخفي لغزًا. وجّه كاميرا الهاتف إلى صورة الثلاجة، وستخرج لك المكوّنات. جرّب، وغيّر الظروف، واكتشف: أيّ تغيّر كيميائي مفيد؟ وأيّها ضار؟ وكيف نُبطئ الضار؟</p></div>
+  <section class="card">
+    <span class="badge">📱 WebAR · واقع معزز بالمتصفح بلا تطبيق</span>
+    <div class="say" style="margin-top:12px"><img src="../assets/dorq.svg" alt="الدورق الطاهي"><p class="bubble">يا شيف! على باب ثلاجتي أربع أوراق، وكل ورقة تخفي لغزًا. وجّه كاميرا الجوال أو الجهاز اللوحي إلى صورة الثلاجة، فتخرج لك المكوّنات فوق الصورة في مكانك الحقيقي. غيّر الظروف وقدّم الزمن، واكتشف: أيّ تغيّر كيميائي مفيد؟ وأيّها ضار؟ وكيف نُبطئ الضار؟</p></div>
+  </section>
+
+  <!-- phone / tablet: camera opens on this device -->
+  <section class="card only-phone">
+    <h2>ابدأ الواقع المعزز</h2>
+    <p>تحتاج صورة الثلاجة أمامك: في الكتاب، أو على شاشة جهاز آخر، أو مطبوعة.</p>
+    <a class="btn bigbtn" href="ar.html">📷 افتح الكاميرا وابدأ</a>
+    <p class="alt">لا ترى صورة الثلاجة؟ <a href="img/fridge_target.jpg" target="_blank" rel="noopener">افتح صورة الثلاجة</a></p>
+  </section>
+
+  <!-- laptop / desktop: this screen shows the target, the phone does the AR -->
+  <section class="card only-desk">
+    <h2>الواقع المعزز يعمل بجهازين: هذه الشاشة + الجوال</h2>
+    <div class="how">
+      <figure><a href="img/fridge_target.jpg" target="_blank" rel="noopener"><img src="img/fridge_target_small.jpg" alt="صورة باب ثلاجة الطاهي، وهي صورة الهدف للواقع المعزز"></a><figcaption>① اترك صورة الثلاجة على هذه الشاشة (اضغطها لتكبر)</figcaption></figure>
+      <figure class="qrbox"><img src="img/qr_ar.png" alt="رمز QR يفتح كاميرا الواقع المعزز على الجوال"><figcaption>② امسح الرمز بكاميرا الجوال، ثم ③ وجّه الجوال إلى صورة الثلاجة</figcaption></figure>
     </div>
-    <a href="img/fridge_target.jpg" target="_blank" rel="noopener"><img src="img/fridge_target_small.jpg" alt="صورة باب ثلاجة الطاهي، وهي صورة الهدف للواقع المعزز"></a>
+    <p class="alt">في الجهاز كاميرا؟ يمكنك أيضًا <a href="ar.html">فتح الكاميرا من هذا الجهاز</a> ثم رفع صورة الثلاجة (مطبوعة أو على جوال) أمامها.</p>
   </section>
 
   <section class="card">
     <h2>خطوات النشاط</h2>
     <ol class="steps">
-      <li>افتح صورة الثلاجة في الكتاب أو على شاشة أخرى، أو اطبعها.</li>
-      <li>اضغط «افتح الكاميرا»، واسمح للمتصفح باستخدام الكاميرا.</li>
+      <li>اعرض صورة الثلاجة (في الكتاب، أو على شاشة، أو مطبوعة).</li>
+      <li>افتح الكاميرا من هذه الصفحة واسمح للمتصفح باستخدامها.</li>
       <li>وجّه الكاميرا إلى الصورة حتى تخرج المكوّنات الأربعة فوق الأوراق.</li>
-      <li>حلّ الألغاز الأربعة: اختر الظروف، ثم قدّم الوقت وشاهد ماذا يحدث.</li>
+      <li>حلّ الألغاز الأربعة: اختر الظروف، ثم قدّم الوقت وشاهد ماذا يحدث فوق الثلاجة.</li>
       <li>أجب عن سؤالَي كل لغز: ما الدليل؟ ومفيد أم ضار؟ لتجمع أربع نجوم.</li>
       <li>بعد وسام «شيف الثلاجة الذكي» انتقل إلى تقييم المسار.</li>
     </ol>
@@ -43,12 +68,15 @@ ol.steps li{margin:6px 0;font-weight:500}
       <div><img src="img/banana_1.png" alt="">لغز الموزة</div>
       <div><img src="img/cake_raw.png" alt="">لغز الكعكة</div>
     </div>
-    <div class="row" style="margin-top:16px">
-      <a class="btn" href="ar.html">📷 افتح الكاميرا (واقع معزز)</a>
-      <a class="btn ghost" href="ar.html?mode=2d">🖼️ بدون كاميرا</a>
-    </div>
-    <p class="note">لا تتوفر كاميرا؟ وضع «بدون كاميرا» يعرض الثلاجة نفسها على الشاشة بالألغاز نفسها.</p>
+    <p class="note" style="margin-top:14px">لا تعمل الكاميرا أبدًا؟ <a href="ar.html?mode=2d">وضع احتياطي بلا كاميرا</a> يعرض الألغاز نفسها على صورة الثلاجة، لكن التجربة المقصودة هي الواقع المعزز بالكاميرا.</p>
   </section>
 </main>
+<script>
+(function () {
+  var touch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+  var phone = touch && Math.min(screen.width, screen.height) < 900;
+  document.body.classList.add(phone ? "phone" : "desk");
+})();
+</script>
 </body>
 </html>

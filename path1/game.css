@@ -43,3 +43,27 @@
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;max-width:90%;text-align:center;z-index:5}
 .toast.ok{background:var(--ok)} .toast.no{background:var(--bad)}
 @media (max-width:620px){.designer{grid-template-columns:1fr}.map{grid-template-columns:repeat(2,1fr)}.jar{min-height:120px}}
+
+/* ---- 360 pantry ---- */
+body.pantry{overflow:hidden;height:100vh;background:#1F2D3D}
+body.pantry a-scene{position:fixed;inset:0;width:100vw;height:100vh}
+.hud360{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(14,79,78,.92);color:#fff;z-index:3}
+.hud360 .hl{display:flex;align-items:center;gap:8px}
+.hud360 img{width:34px;height:40px}
+.map360{position:fixed;top:58px;left:10px;right:10px;margin:0;z-index:3}
+.map360 li{background:rgba(255,255,255,.92);padding:4px 6px;font-size:.8rem}
+.bubble360{position:fixed;bottom:14px;right:14px;left:14px;max-width:760px;margin:0 auto;background:rgba(191,233,230,.96);border:3px solid var(--teal-d);border-radius:18px;padding:10px 16px;font-weight:700;z-index:3}
+.hand{position:fixed;top:112px;left:50%;transform:translateX(-50%);background:var(--saffron);color:#3a2400;border:3px solid var(--teal-d);border-radius:999px;padding:6px 18px;font-weight:800;z-index:3;max-width:92%;text-align:center}
+.turn{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(31,45,61,.78);color:#fff;border-radius:999px;padding:10px 22px;font-size:1.3rem;font-weight:800;z-index:3;pointer-events:none;animation:nudge 1s infinite alternate}
+@keyframes nudge{to{transform:translate(-50%,-50%) scale(1.08)}}
+.sheet{position:fixed;inset:0;background:rgba(14,40,40,.55);display:flex;align-items:center;justify-content:center;z-index:6;padding:14px;overflow:auto}
+.sheet[hidden]{display:none}
+.sheet>.card{max-width:760px;width:100%;max-height:92vh;overflow:auto;position:relative;margin:0}
+.sheet .x{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:3px solid var(--teal-d);background:#fff;font-size:1.2rem;font-weight:800;cursor:pointer}
+.howto{padding-inline-start:4px;list-style:none}
+.howto li{margin:8px 0}
+.bigbtn{font-size:1.25rem;min-height:60px;width:100%}
+.toast{z-index:8}
+@media (max-width:620px){.map360{top:56px}.map360 li{font-size:.7rem}.hand{top:150px}}
+body.pantry .hand{top:auto;bottom:104px}
+body.pantry .toast{bottom:auto;top:116px}

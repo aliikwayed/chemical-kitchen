@@ -13,7 +13,7 @@
   try { on = JSON.parse(localStorage.getItem("kitchen_goal") || "{}").on || []; } catch (e) {}
 
   if (CANVA_URL) { $("canva").href = CANVA_URL; $("canva").setAttribute("download", "قالب بطاقة وصفة.pptx"); $("canva").removeAttribute("target");
-    $("canvanote").textContent = "حمّل القالب، ثم افتح Canva واضغط «إنشاء» ← «تحميل» واختر الملف؛ يفتح لك تصميمًا جاهزًا تعدّل عليه."; }
+    $("canvanote").textContent = "١) افتح القالب في Canva لتراه. ٢) لتعدّل عليه: حمّل ملف القالب، ثم في Canva اضغط «إنشاء» ← «تحميل» واختر الملف؛ يفتح لك نسخة جاهزة خاصة بك تعدّل عليها."; }
   else { $("canva").removeAttribute("href"); $("canva").setAttribute("aria-disabled", "true"); $("canvanote").textContent = "سيرسل لك معلمك رابط قالب Canva في الصف."; }
 
   var box = $("crits");
