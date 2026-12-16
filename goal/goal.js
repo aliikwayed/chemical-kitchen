@@ -1,6 +1,6 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var CANVA_URL = ""; // teacher's Canva template link, added later
+  var CANVA_URL = "recipe_card_template.pptx"; // template file: download it, then upload it in Canva (Create > Upload) to get an editable design
   var C = [
     { t: "عنوان للوصفة واسم الطاهي الصغير (التلميذ)", h: "أضف عنوانًا واسمك في أعلى البطاقة." },
     { t: "ثلاثة تغيّرات كيميائية صحيحة من المطبخ", h: "ارجع إلى مشهد الرف السحري واختر تغيّرًا تكوّنت فيه مادة جديدة." },
@@ -12,7 +12,8 @@
   var MASTERY = 5, on = [];
   try { on = JSON.parse(localStorage.getItem("kitchen_goal") || "{}").on || []; } catch (e) {}
 
-  if (CANVA_URL) $("canva").href = CANVA_URL;
+  if (CANVA_URL) { $("canva").href = CANVA_URL; $("canva").setAttribute("download", "قالب بطاقة وصفة.pptx"); $("canva").removeAttribute("target");
+    $("canvanote").textContent = "حمّل القالب، ثم افتح Canva واضغط «إنشاء» ← «تحميل» واختر الملف؛ يفتح لك تصميمًا جاهزًا تعدّل عليه."; }
   else { $("canva").removeAttribute("href"); $("canva").setAttribute("aria-disabled", "true"); $("canvanote").textContent = "سيرسل لك معلمك رابط قالب Canva في الصف."; }
 
   var box = $("crits");
